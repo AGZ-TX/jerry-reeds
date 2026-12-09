@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141316">
+<title>Jerry Reed's Photo &amp; Video</title>
+<style>
+html, body { height: 100%; }
+body { margin: 0; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 24px; background: #141316; color: #f4f1ea; font: 19px/1.5 system-ui, sans-serif; text-align: center; }
+img { width: 220px; max-width: 70%; height: auto; }
+p { margin: 0; max-width: 30ch; }
+</style>
+<img src="../img/logo.png" alt="Jerry Reed's Photo &amp; Video">
+<p id="m">Opening…</p>
+<script>
+const off = () => { document.getElementById("m").innerHTML = "The preview is resting right now. Please try again in a few minutes.<br><span lang=\"es\">La vista previa está descansando. Intente de nuevo en unos minutos.</span>"; };
+fetch("../link.json?" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+  const probe = new Image(), wait = setTimeout(off, 8000);
+  probe.onload = () => { clearTimeout(wait); location.replace(d.url + "/site/index.html"); };
+  probe.onerror = () => { clearTimeout(wait); off(); };
+  probe.src = d.url + "/site/assets/logo.png?" + Date.now();
+}).catch(off);
+</script>
